@@ -105,10 +105,11 @@ Use the **Role Switcher** in the top navigation bar to test different views:
 | Role | Username | Password | Persona | Authorization Level |
 | :--- | :--- | :--- | :--- | :--- |
 | **Admin** | `admin` | `password123` | Executive Director | Tier 3 (Global Approvals & System Admin) |
-| **Approver** | `manager.john` | `password123` | John Mitchell | Tier 1 (IT Department Manager Review) |
-| **Requester** | `requester.sarah`| `password123` | Sarah Jenkins | Senior Software Engineer (PR Creator) |
-| **Requester** | `requester.alex` | `password123` | Alex Vance | Operations Lead (Facilities PR Creator) |
-| **Procurement**| `procure.priya`  | `password123` | Priya Sharma | Tier 2 (Finance Controller & PO Issuer) |
+| **Approver** | `manager.ramesh` | `password123` | Ramesh | Tier 1 (IT Department Manager Review) |
+| **Requester** | `requester.arun` | `password123` | Arun | IT Department (PR Creator) |
+| **Requester** | `requester.alex` | `password123` | Alex Vance | Operations & Supply Chain (PR Creator) |
+| **Requester** | `requester.priya` | `password123` | Priya Sharma | Marketing & Branding (PR Creator) |
+| **Procurement**| `procure.suresh` | `password123` | Suresh | Tier 2 (Finance Controller & PO Issuer) |
 
 ---
 
