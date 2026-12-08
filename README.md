@@ -117,7 +117,7 @@ Use the **Role Switcher** in the top navigation bar to test different views:
 * [System Architecture](SYSTEM_ARCHITECTURE.md) — Detailed backend/frontend architecture, database schema, and workflow design.
 * [Project Defense & Viva Guide](PROJECT_DEFENSE_AND_VIVA_GUIDE.md) — Comprehensive technical walkthrough and Q&A reference.
 * [Project Specification PDF](Development%20of%20Smart%20Procurement%20&%20Purchase%20Order%20Management%20System.pdf) — Original project requirements and scope.
-* Presentations: `ProcuraCore_Colorful_Presentation.pptx` and `SYSTEM_ARCHITECTURE.pptx`.
+* [Project Presentation](ProcuraCore_Presentation.pptx) — Complete project overview, architecture, workflow, and viva walkthrough slides.
 
 ---
 
