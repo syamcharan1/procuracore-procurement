@@ -48,37 +48,53 @@ An enterprise-grade procurement management and workflow automation platform buil
 
 ---
 
-## 🚀 How to Run the Project
+## 🚀 Setup & Installation
 
-### 1. Backend (Run in IntelliJ IDEA)
-1. Open **IntelliJ IDEA**.
-2. Click **File → Open** and select:
-   ```text
-   C:\Users\syamc\OneDrive\Documents\antigravity\infosys-internship\backend
+### Prerequisites
+* **Java 21 LTS** and **Maven** (or the included Maven Wrapper `./mvnw`)
+* **Node.js 18+** and **npm**
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/syamcharan1/procuracore-procurement.git
+cd procuracore-procurement
+```
+
+### 2. Backend (`backend/`)
+1. Navigate to the `backend` directory (or open the `backend` folder in **IntelliJ IDEA**):
+   ```bash
+   cd backend
    ```
-3. IntelliJ will automatically detect the `pom.xml` and import dependencies.
-4. Navigate to:
-   ```text
-   src/main/java/com/vidzai/procurement/ProcurementApplication.java
+2. Run the Spring Boot application:
+   ```bash
+   ./mvnw spring-boot:run
    ```
-5. Click the green **Run ▶** button (or run `./mvnw spring-boot:run` in the IntelliJ terminal).
-6. The backend starts at: **`http://localhost:8080`**
-   * **Swagger UI API Docs**: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
-   * **H2 Database Console**: [http://localhost:8080/h2-console](http://localhost:8080/h2-console) (JDBC URL: `jdbc:h2:file:./data/procurementdb`, User: `sa`, Password: *(leave blank)*)
+   *(On Windows PowerShell/CMD, you can use `.\mvnw.cmd spring-boot:run` or run `ProcurementApplication.java` directly in IntelliJ IDEA.)*
+3. The backend starts at **`http://localhost:8080`**:
+   * **Swagger UI API Docs:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+   * **H2 Database Console:** [http://localhost:8080/h2-console](http://localhost:8080/h2-console) (JDBC URL: `jdbc:h2:file:./data/procurementdb`, User: `sa`, Password: *(leave blank)*)
+
+### 3. Frontend (`frontend/`)
+1. Open a new terminal and navigate to the `frontend` directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies and start the Vite development server:
+   ```bash
+   npm install
+   npm run dev
+   ```
+3. Open your browser at **`http://localhost:5173`**
 
 ---
 
-### 2. Frontend (Run in Visual Studio Code)
-1. Open **Visual Studio Code**.
-2. Click **File → Open Folder...** and select:
-   ```text
-   C:\Users\syamc\OneDrive\Documents\antigravity\infosys-internship\frontend
-   ```
-3. Open a new terminal in VS Code (`Ctrl + ~`) and start the Vite dev server:
-   ```bash
-   npm run dev
-   ```
-4. Open your browser at: **`http://localhost:5173`**
+## 📖 Usage Details
+
+1. **Sign In / Switch Roles:** Log in using any of the pre-configured accounts below or use the **Role Switcher** in the top navigation bar.
+2. **Create a Purchase Requisition (Requester):** Open **Requisitions**, add line items with supplier/category/department details, and submit for approval.
+3. **Approve or Reject (Approver / Finance / Admin):** Open the **Approver Inbox** to review pending requisitions routed by spend tier, add audit remarks, and approve or reject.
+4. **Issue & Fulfill Purchase Orders (Procurement Officer):** Convert approved requisitions into formal **Purchase Orders**, track status transitions (`ISSUED` → `ACKNOWLEDGED` → `PARTIALLY_FULFILLED` → `FULFILLED`), and record deliveries via **Goods Receipt Notes (GRN)**.
+5. **Monitor Spend & Audit Logs (Admin / Procurement):** View KPIs and charts in **Analytics**, export CSV reports, and inspect the **Audit Trail**.
 
 ---
 
@@ -93,3 +109,18 @@ Use the **Role Switcher** in the top navigation bar to test different views:
 | **Requester** | `requester.sarah`| `password123` | Sarah Jenkins | Senior Software Engineer (PR Creator) |
 | **Requester** | `requester.alex` | `password123` | Alex Vance | Operations Lead (Facilities PR Creator) |
 | **Procurement**| `procure.priya`  | `password123` | Priya Sharma | Tier 2 (Finance Controller & PO Issuer) |
+
+---
+
+## 📚 Project Documentation
+
+* [System Architecture](SYSTEM_ARCHITECTURE.md) — Detailed backend/frontend architecture, database schema, and workflow design.
+* [Project Defense & Viva Guide](PROJECT_DEFENSE_AND_VIVA_GUIDE.md) — Comprehensive technical walkthrough and Q&A reference.
+* [Project Specification PDF](Development%20of%20Smart%20Procurement%20&%20Purchase%20Order%20Management%20System.pdf) — Original project requirements and scope.
+* Presentations: `ProcuraCore_Colorful_Presentation.pptx` and `SYSTEM_ARCHITECTURE.pptx`.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
