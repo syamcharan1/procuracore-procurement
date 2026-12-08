@@ -93,13 +93,6 @@ export default function AuthView({ onAuthSuccess }) {
     setError('');
   };
 
-  const handleQuickFill = (user) => {
-    setMode('login');
-    setError('');
-    setLoginUsername(user.username);
-    setLoginPassword('password123');
-  };
-
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -246,19 +239,6 @@ export default function AuthView({ onAuthSuccess }) {
     }
   };
 
-  const roleBadgeFor = (r) => {
-    switch (r) {
-      case 'ROLE_ADMIN':
-        return { label: 'Admin', cls: 'bg-purple-100 text-purple-700' };
-      case 'ROLE_APPROVER':
-        return { label: 'Manager', cls: 'bg-sky-100 text-sky-700' };
-      case 'ROLE_PROCUREMENT_OFFICER':
-        return { label: 'Officer', cls: 'bg-amber-100 text-amber-700' };
-      default:
-        return { label: 'Requestor', cls: 'bg-emerald-100 text-emerald-700' };
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200/20">
@@ -286,44 +266,49 @@ export default function AuthView({ onAuthSuccess }) {
               Role-based procurement workflows for Requestors, Managers, Procurement Officers, and Admins.
             </p>
 
-            {/* Demo Accounts Quick-Fill */}
-            <div className="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-4">
-              <div className="flex items-center justify-between mb-2.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
-                  Quick Sign-In Accounts
-                </span>
-                <span className="text-[10px] text-slate-400 font-mono">pwd: password123</span>
+            {/* Platform Highlights */}
+            <div className="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-5 space-y-4">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-sky-400">
+                Enterprise Procurement Suite
+              </span>
+              <div className="flex items-start space-x-3">
+                <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <ClipboardList className="w-4 h-4 text-sky-400" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-100">Automated Requisitions &amp; POs</div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    Streamline purchase requests, vendor selection, and goods receipt tracking.
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
-                {INITIAL_USERS.map((u) => {
-                  const badge = roleBadgeFor(u.role);
-                  return (
-                    <button
-                      key={u.username}
-                      type="button"
-                      onClick={() => handleQuickFill(u)}
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-700/60 hover:border-sky-500/50 transition-all text-left group cursor-pointer"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-100 group-hover:text-sky-300 transition-colors">
-                          {u.fullName}
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-mono">
-                          @{u.username} · {u.departmentName}
-                        </div>
-                      </div>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${badge.cls}`}>
-                        {badge.label}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="flex items-start space-x-3">
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <UserCheck className="w-4 h-4 text-indigo-400" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-100">Multi-Tier Approval Routing</div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    Threshold-based authorization across department managers, finance, and leadership.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <Briefcase className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-100">Governance &amp; Audit Trail</div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    Complete spend analytics, supplier compliance, and immutable audit logs.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
           <div className="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
-            <span>3 Requestors · Admin · Officer · Manager</span>
+            <span>Role-Based Access Control · JWT Secured</span>
             <span className="text-emerald-400 font-semibold">v1.0</span>
           </div>
         </div>
@@ -373,7 +358,7 @@ export default function AuthView({ onAuthSuccess }) {
                   type="text"
                   value={loginUsername}
                   onChange={(e) => setLoginUsername(e.target.value)}
-                  placeholder="e.g. requester.arun or admin"
+                  placeholder="Enter your username"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                   autoComplete="username"
                 />
@@ -420,48 +405,6 @@ export default function AuthView({ onAuthSuccess }) {
                   Create an account
                 </button>
               </p>
-
-              {/* Bottom Quick-Fill Credential Buttons */}
-              <div className="pt-4 mt-4 border-t border-slate-200/80">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    Click to Fill Credentials
-                  </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
-                    Password: password123
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {INITIAL_USERS.map((u) => {
-                    const badge = roleBadgeFor(u.role);
-                    const isSelected = loginUsername === u.username && loginPassword === 'password123';
-                    return (
-                      <button
-                        key={u.username}
-                        type="button"
-                        onClick={() => handleQuickFill(u)}
-                        className={`flex items-center justify-between px-3 py-2 rounded-xl border text-left transition-all cursor-pointer ${
-                          isSelected
-                            ? 'border-sky-500 bg-sky-50 ring-2 ring-sky-500/20'
-                            : 'border-slate-200 bg-slate-50/70 hover:bg-sky-50/50 hover:border-sky-300'
-                        }`}
-                      >
-                        <div className="min-w-0 pr-2">
-                          <div className="text-xs font-bold text-slate-800 truncate">
-                            {u.fullName}
-                          </div>
-                          <div className="text-[10px] text-slate-500 font-mono truncate">
-                            {u.username} / password123
-                          </div>
-                        </div>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${badge.cls}`}>
-                          {badge.label}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
             </form>
           ) : (
             <form onSubmit={handleSignupSubmit} className="space-y-4">
