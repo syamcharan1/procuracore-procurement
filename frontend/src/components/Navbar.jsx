@@ -1,5 +1,4 @@
 import React from 'react';
-import { BACKEND_URL } from '../services/api';
 import { 
   ShieldCheck, 
   ExternalLink, 
@@ -51,7 +50,7 @@ export default function Navbar({ currentUser, onLogout }) {
         {/* Quick Links for Evaluators */}
         <div className="hidden lg:flex items-center space-x-1.5 border-r border-slate-200/80 pr-3.5">
           <a
-            href={`${BACKEND_URL}/swagger-ui.html`}
+            href="http://localhost:8080/swagger-ui.html"
             target="_blank"
             rel="noreferrer"
             className="flex items-center space-x-1 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-sky-700 bg-slate-100/80 hover:bg-sky-50 rounded-lg border border-slate-200/60 transition-colors"
@@ -62,7 +61,7 @@ export default function Navbar({ currentUser, onLogout }) {
             <ExternalLink className="w-2.5 h-2.5 opacity-50" />
           </a>
           <a
-            href={`${BACKEND_URL}/h2-console`}
+            href="http://localhost:8080/h2-console"
             target="_blank"
             rel="noreferrer"
             className="flex items-center space-x-1 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-indigo-700 bg-slate-100/80 hover:bg-indigo-50 rounded-lg border border-slate-200/60 transition-colors"
